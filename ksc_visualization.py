@@ -14,7 +14,7 @@ def lock_axes(fig):
 
 
 def _base(fig, height=340):
-    fig.update_layout(height=height, margin=dict(l=10, r=10, t=50, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0), plot_bgcolor="rgba(0,0,0,0)")
+    fig.update_layout(height=height, margin=dict(l=10, r=10, t=50, b=10), legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0), plot_bgcolor="rgba(0,0,0,0)", separators=",.")
     return lock_axes(fig)
 
 
@@ -27,7 +27,7 @@ def build_running(running: list, exact, label: str):
     if exact is not None:
         fig.add_hline(y=exact, line=dict(color=C.COLOR_WARN, dash="dash"), annotation_text="Wahrheit", annotation_position="top left")
     fig.update_xaxes(title_text="Zahl der Sondierungen", type="log")
-    fig.update_yaxes(title_text=label)
+    fig.update_yaxes(title_text=label, tickformat=",.12~g")
     return _base(fig, 320)
 
 
