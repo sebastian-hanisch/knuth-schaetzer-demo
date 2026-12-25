@@ -95,7 +95,7 @@ with st.container(key="kopf"):
 st.markdown(
     """
 **Was tun, wenn das exakte Zählen nicht mehr zu bezahlen ist?** Man **schätzt**: Man steigt **zufällig** ein Mal durch den Suchbaum hinab (eine **Sondierung**), multipliziert an jedem Knoten die Zahl der Wahlmöglichkeiten und erhält ein **Gewicht**, dessen **Erwartungswert genau die gesuchte Zahl** ist
-(Knuth 1975 für die Größe eines Suchbaums, Rosenbluth und Rosenbluth 1955 für selbstvermeidende Wege). Das Mittel aus N Sondierungen ist **unverzerrt**, sein Fehler fällt wie 1/√N, **wenn die Streuung endlich und klein ist**: wie klein, sagt der **Variationskoeffizient** des Gewichts.
+(Knuth 1975 für die Größe eines Suchbaums, Rosenbluth und Rosenbluth 1955 für selbstvermeidende Wege). Das Mittel aus N Sondierungen ist **unverzerrt**, sein Fehler fällt wie 1/√N, **wenn die Streuung klein ist**: wie klein, sagt der **Variationskoeffizient** des Gewichts.
 Bei ausgeglichenen Bäumen ist er klein, bei unausgeglichenen riesig; dann hilft Vorwissen (**Erreichbarkeitsprüfung**), manchmal Schichtung (**Chen**) und bei kleinen Bäumen nur das Aufzählen. Das **Diagramm aus Stück 13** liefert die Wahrheit, an der man den Schätzer prüft.
 
 Weiter unten: **fünf Experimente** (**🔬**), eine **🎲 Spielwiese** mit eigenem Baum, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
@@ -183,7 +183,7 @@ verdict(verdict_paths(paths))
 st.markdown("---")
 
 st.subheader("🔬 Experiment 3: Wissen einspeisen")
-st.caption("Ohne Vorausschau enden viele Sondierungen in Sackgassen (Gewicht 0). Mit der Erreichbarkeitsprüfung (ein Schritt Vorausschau mit Breitensuche) erreicht jede das Ziel. Die Überdeckung zählt, in wie vielen Blöcken zu je 1.000 Sondierungen ohne Prüfung das 95-Prozent-Intervall die Wahrheit enthält.")
+st.caption("Ohne Vorausschau enden viele Sondierungen in Sackgassen (Gewicht 0). Mit der Erreichbarkeitsprüfung (vor jedem Schritt prüft eine Tiefensuche, von welchen Nachbarecken das Ziel noch erreichbar ist) erreicht jede das Ziel; verglichen wird die Streuung je Sondierung, die Kosten der Prüfung sind dabei nicht mitgezählt. Die Überdeckung zählt, in wie vielen Blöcken zu je 1.000 Sondierungen ohne Prüfung das 95-Prozent-Intervall die Wahrheit enthält.")
 checks = _checks()
 st.plotly_chart(build_check(checks), width="stretch", key="check_chart")
 st.dataframe([{"n": r["n"], "Erfolgsrate ohne Prüfung": pct_text(r["Erfolgsrate"]), "Variationskoeffizient ohne": de(r["cv_ohne"], 2), "Variationskoeffizient mit": de(r["cv_mit"], 2), "Faktor": de(r["Faktor"], 1),
@@ -234,7 +234,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Der Baum ist ausgeglichen** | Der Variationskoeffizient wird riesig: der Rucksack-Baum mit 24 Gegenständen (voreingestellte Instanz) hat einen von 25 und liegt nach tausenden Sondierungen noch weit daneben. Die Erwartung stimmt trotzdem, aber das Mittel konvergiert nicht in brauchbarer Zeit. | Experiment 4 |
-| **Die Streuung ist endlich und die Normalnäherung gilt** | Die 95-Prozent-Intervalle beruhen auf der Normalnäherung des Mittels. Bei schweren Ausläufern der Gewichte (Wege im Gitter ab n = 9 oder 10 mit 600 Sondierungen) verfehlt das Intervall die Wahrheit öfter als in 5 von 100 Fällen. | Experiment 2 und 3 |
+| **Die Streuung ist klein genug für die Normalnäherung** | Die 95-Prozent-Intervalle beruhen auf der Normalnäherung des Mittels. Bei schweren Ausläufern der Gewichte (Wege im Gitter ab n = 9 oder 10 mit 600 Sondierungen) verfehlt das Intervall die Wahrheit öfter als in 5 von 100 Fällen. | Experiment 2 und 3 |
 | **Schätzen ist billiger als Zählen** | Bei kleinen Bäumen kostet das Schätzen mehr als das Aufzählen: beim 35.539-Knoten-Baum der zehn Damen lohnt es sich (Faktor 24 bei 5 Prozent Standardfehler), beim Rucksack-Baum mit 7.496 Knoten nicht. | Ergebnis |
 | **Die Wahrheit ist bekannt** | Hier gibt es sie (Tiefensuche, Stück 13), bei echten Aufgaben nicht: dann bleibt nur die geschätzte Streuung der Gewichte, und die ist bei schweren Ausläufern selbst unsicher. | Experiment 2 |
 | **Der Baum ist fest** | Der Schätzer gilt für einen festen Baum: der Branch-and-Bound-Baum hier hat einen **festen** Zielwert (das Optimum). Der echte Baum eines Lösers ändert sich mit der besten bekannten Lösung. | Experiment 4 |
@@ -261,11 +261,19 @@ Ein Knoten $u$ in Tiefe $j$ wird mit Wahrscheinlichkeit $1 / w(u)$ besucht, wobe
 
 **Hashing.** Wählt man $m$ zufällige Paritätsbedingungen (jede ein XOR über eine zufällige Teilmenge der Variablen mit zufälligem Paritätsbit), enthält die Zelle der Lösungen $S$, die alle erfüllen, im Mittel $|S| / 2^m$ Lösungen; $2^m \cdot |\text{Zelle}|$ ist unverzerrt, und sein Variationskoeffizient liegt bei etwa $1 / \sqrt{|\text{Zelle}|}$.
 
-**Literatur** (Titel und Fundstelle aus dem Gedächtnis, nicht eingesehen).
-D. E. Knuth: *Estimating the efficiency of backtrack programs*, Mathematics of Computation 29, 1975, S. 122–136.
-M. N. Rosenbluth und A. W. Rosenbluth: *Monte Carlo calculation of the average extension of molecular chains*, Journal of Chemical Physics 23, 1955, S. 356–359.
-P. C. Chen: *Heuristic sampling: a method for predicting the performance of tree searching programs*, SIAM Journal on Computing 21, 1992, S. 295–315.
-L. Stockmeyer: *The complexity of approximate counting*, STOC 1983; S. Chakraborty, K. S. Meel und M. Y. Vardi: *A scalable approximate model counter*, CP 2013.
+**Literatur.** Gelesen (die einschlägigen Stellen):
+
+- P. Kilby, J. Slaney, S. Thiébaux, T. Walsh: *Estimating Search Tree Size*, AAAI 2006.
+- L. H. S. Lelis, L. Otten, R. Dechter: *Predicting the Size of Depth-First Branch and Bound Search Trees*, IJCAI 2013.
+- A. D. Sokal: *Monte Carlo Methods for the Self-Avoiding Walk*, arXiv hep-lat/9405016, Abschnitt 4.2.
+- S. Chakraborty, K. S. Meel, M. Y. Vardi: *A Scalable Approximate Model Counter*, arXiv 1306.5726 (CP 2013).
+
+Nach diesen Arbeiten zitiert, nicht selbst gelesen:
+
+- D. E. Knuth: *Estimating the efficiency of backtrack programs*, Mathematics of Computation 29(129), 1975.
+- M. N. Rosenbluth und A. W. Rosenbluth: *Monte Carlo calculation of the average extension of molecular chains*, Journal of Chemical Physics 23, 1955, S. 356–359.
+- P. C. Chen: *Heuristic sampling: a method for predicting the performance of tree searching programs*, SIAM Journal on Computing 21, 1992, S. 295–315.
+- L. Stockmeyer: *The complexity of approximate counting*, STOC 1983, S. 118–126.
         """
     )
 

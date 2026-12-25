@@ -74,7 +74,7 @@ def test_paths_verdict_exact():
 
 def test_check_verdict_exact():
     assert ev.verdict_check(ev.check_rows()) == ("success",
-        "Die Erreichbarkeitsprüfung (ein Schritt Vorausschau) macht jede Sondierung erfolgreich und senkt den Variationskoeffizienten beim 8×8-Gitter von 19,04 auf 3,36 (Faktor 5,7); ohne Prüfung enden 80,4 % der Sondierungen in einer Sackgasse. "
+        "Die Erreichbarkeitsprüfung macht jede Sondierung erfolgreich und senkt den Variationskoeffizienten beim 8×8-Gitter von 19,04 auf 3,36 (Faktor 5,7); ohne Prüfung enden 80,4 % der Sondierungen in einer Sackgasse. "
         "Das 95-Prozent-Intervall ohne Prüfung überdeckt die Wahrheit in 86,7 % bis 100,0 % der Blöcke zu je 1.000 Sondierungen (n = 4 bis 8).")
 
 

@@ -330,7 +330,7 @@ def check_rows() -> list:
 def verdict_check(rows: list):
     first, last = rows[0], rows[-1]
     ok = all(r["Faktor"] > 1 for r in rows)
-    return ("success" if ok else "error"), (f"Die Erreichbarkeitsprüfung (ein Schritt Vorausschau) macht jede Sondierung erfolgreich und senkt den Variationskoeffizienten beim {last['n']}×{last['n']}-Gitter von {de(last['cv_ohne'], 2)} auf {de(last['cv_mit'], 2)} (Faktor {de(last['Faktor'], 1)}); "
+    return ("success" if ok else "error"), (f"Die Erreichbarkeitsprüfung macht jede Sondierung erfolgreich und senkt den Variationskoeffizienten beim {last['n']}×{last['n']}-Gitter von {de(last['cv_ohne'], 2)} auf {de(last['cv_mit'], 2)} (Faktor {de(last['Faktor'], 1)}); "
                                             f"ohne Prüfung enden {pct_text(1 - last['Erfolgsrate'])} der Sondierungen in einer Sackgasse. Das 95-Prozent-Intervall ohne Prüfung überdeckt die Wahrheit in {pct_text(min(r['Überdeckung'] for r in rows))} bis {pct_text(max(r['Überdeckung'] for r in rows))} "
                                             f"der Blöcke zu je {big_text(C.EXP_CHECK_BLOCK)} Sondierungen (n = {first['n']} bis {last['n']}).")
 
