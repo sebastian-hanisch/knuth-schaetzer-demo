@@ -102,6 +102,17 @@ Weiter unten: **fünf Experimente** (**🔬**), eine **🎲 Spielwiese** mit eig
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/schaetzen-statt-zaehlen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Manchmal gibt es zu viele Möglichkeiten, um sie abzuzählen, etwa alle Wege durch ein Straßenraster. Stellt man die Entscheidungen als Baum dar, kann man schätzen: Man geht zufällig von der Wurzel bis zu einem Ende und nimmt unterwegs die Zahlen der Wahlmöglichkeiten miteinander mal. Eine einzelne solche Zahl liegt oft weit daneben. Der Durchschnitt vieler Gänge nähert sich aber der richtigen, weil selten erreichte Enden entsprechend mehr zählen. Gut klappt das bei gleichmäßig gewachsenen Bäumen. Bei schiefen Bäumen verstecken sich große Teile, die kaum ein Gang findet. Diese Demo zeigt beides und vergleicht die Schätzung mit der bekannten Antwort. Die Beispiele sind Rätsel und erfundene Aufgaben.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/schaetzen-statt-zaehlen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert der Schätzer", expanded=True):
     st.markdown(
         """
@@ -247,6 +258,29 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/schaetzen-statt-zaehlen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Baum $T$, bei dem man zu jedem Knoten die Kinder berechnen kann. Gesucht ist die Zahl seiner Knoten oder seiner Lösungen, geschätzt aus $N$ zufälligen Abstiegen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $T$, $r$ | Suchbaum und seine Wurzel |
+| $v_i$, $d_i$ | Knoten in Tiefe $i$ auf dem Abstieg und die Zahl seiner Kinder |
+| $w_i$ | Gewicht von $v_i$: Produkt der Kinderzahlen davor |
+| $\hat{N}$, $\lvert T\rvert$ | Schätzung aus einem Abstieg und wahre Knotenzahl |
+| $W$ | Gewicht am Ziel (bei Sackgasse null) |
+| $N$, $\bar{W}$ | Zahl der Abstiege und Mittel ihrer Werte |
+| $\mu$, $\sigma$ | Erwartungswert und Standardabweichung eines einzelnen Werts |
+| $\mathrm{cv}$ | Variationskoeffizient $\sigma/\mu$ |
+| $\varepsilon$ | gewünschter relativer Standardfehler |
+| $s$ | Standardabweichung der Stichprobe |
+| $m$, $S$ | Zahl der Paritätsbedingungen und Menge der Lösungen beim Hashing |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/schaetzen-statt-zaehlen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Schätzer von Knuth.** Für einen Baum $T$ mit Wurzel $r$ sei ein Zufallsabstieg $r = v_0, v_1, \dots, v_k$ gegeben, bei dem $v_{i+1}$ gleichverteilt unter den $d_i$ Kindern von $v_i$ gewählt wird, und $w_i = d_0 d_1 \cdots d_{i-1}$ ($w_0 = 1$). Die Schätzung der Knotenzahl ist
